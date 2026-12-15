@@ -175,13 +175,13 @@ function human(i){
   playMove(i,1,after)}
 
 function after(){
-  const p=turn,o=-p;
+  const p=turn,o=-p;let pass=false;
   if(movesOf(b,o).length){turn=o}
-  else if(movesOf(b,p).length){msg(o===-1?"電腦無棋可下,你再下一手":"你無棋可下,電腦再下一手")}
+  else if(movesOf(b,p).length){pass=true;msg(o===-1?"電腦無棋可下,你再下一手":"你無棋可下,電腦再下一手")}
   else return finish();
   hints();
   if(turn===-1){thinkAI()}
-  else if(turn===1)msg("輪到你(黑棋)")}
+  else if(!pass)msg("輪到你(黑棋)")}
 
 function thinkAI(){
   msg("電腦思考中…");const my=tok;busy=true;hints();
@@ -191,7 +191,7 @@ function thinkAI(){
     const mv=bestMove(b,-1,LV[level].d);
     playMove(mv,-1,()=>{
       if(movesOf(b,1).length){turn=1;msg("輪到你(黑棋)");hints()}
-      else if(movesOf(b,-1).length){msg("你無棋可下,電腦再下一手");thinkAI()}
+      else if(movesOf(b,-1).length){msg("你無棋可下,電腦再下一手");setTimeout(thinkAI,1500)}
       else finish()})},650)}
 
 function finish(){
